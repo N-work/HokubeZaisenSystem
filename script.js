@@ -4,20 +4,19 @@ async function fetchJSONData() {
         const response = await fetch(url);
         const jsonData = await response.json();
 
-        console.log("取得したデータ:", jsonData); // ←ここ追加して中身を確認
+        console.log("取得したデータ:", jsonData);
 
         if (!Array.isArray(jsonData) || jsonData.length === 0) {
-            throw new Error("取得データが空、または配列ではありません。");
+            throw new Error("取得データが空、または配列ではない。");
         }
 
         clearTable();
         generateTableHeader(jsonData);
         generateTableBody(jsonData);
     } catch (error) {
-        console.error('データの取得に失敗しました:', error);
+        console.error('データの取得に失敗:', error);
     }
 }
-
 
 function clearTable() {
     document.getElementById('tableHeader').innerHTML = '';
@@ -29,7 +28,6 @@ const displayOrder = ['編成番号', '種別', '行先', '現在位置', '取�
 function generateTableHeader(jsonData) {
     const tableHeader = document.getElementById('tableHeader');
 
-    // 他の項目も含める
     const extraKeys = Object.keys(jsonData[0]).filter(key => !displayOrder.includes(key));
     const allKeys = [...displayOrder, ...extraKeys];
 
@@ -39,7 +37,6 @@ function generateTableHeader(jsonData) {
         tableHeader.appendChild(th);
     });
 
-    // 保存して次でも使えるように
     window.currentHeaderOrder = allKeys;
 }
 
